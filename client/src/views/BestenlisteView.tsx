@@ -39,7 +39,7 @@ function Zeile({ eintrag, kategorie, eigen }: { eintrag: BestenlisteEintrag; kat
       <span className="bestenliste__platz" aria-label={`Platz ${eintrag.platz}`}>{medaille ?? `${eintrag.platz}.`}</span>
       <ProfilBild konto={eintrag.konto} groesse={34} />
       <div className="bestenliste__name">
-        <SpielerName konto={eintrag.konto} />
+        <SpielerName konto={eintrag.konto} werte={eintrag.werte} />
         {eintrag.konto.spitzname?.trim() && <small>{anzeigeName(eintrag.konto)}</small>}
       </div>
       <div className="bestenliste__wert"><Wert eintrag={eintrag} kategorie={kategorie} /></div>

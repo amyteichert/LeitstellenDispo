@@ -6,10 +6,12 @@ import {
   ROLLEN_LABELS,
   SPITZNAME_MAX_LAENGE,
   getNameAenderbarAb,
+  getErreichteAbzeichen,
+  getOffeneAbzeichen,
   getRufLabel,
-  istGruendungsSpieler,
   pruefeBenutzername,
   pruefeSpitzname,
+  type AbzeichenWerte,
   type Konto,
 } from '@leitstellendispo/shared';
 import SpielerName from '../SpielerName';
@@ -24,6 +26,7 @@ export default function ProfilView({
   gast,
   setKonto,
   stand,
+  abzeichenWerte,
   onFehlerMelden,
   onZurAnmeldung,
 }: {
@@ -31,6 +34,8 @@ export default function ProfilView({
   gast: boolean;
   setKonto: (konto: Konto) => void;
   stand: { wachen: number; fahrzeuge: number; personal: number; einsaetze: number; rd: number; fw: number; guthaben: number; ruf: number };
+  /** Werte für die Abzeichen – dieselben wie in der Bestenliste (Laufbahn), damit beide gleich zählen */
+  abzeichenWerte: AbzeichenWerte;
   onFehlerMelden: () => void;
   onZurAnmeldung: () => void;
 }) {
@@ -71,19 +76,14 @@ export default function ProfilView({
                   {konto.avatar ? '✎' : '+'}
                 </button>
               </span>
-              <p className="profil-name"><SpielerName konto={konto} /></p>
+              <p className="profil-name"><SpielerName konto={konto} werte={abzeichenWerte} /></p>
               {konto.spitzname && <small className="einsatz-eintrag__zeile">„{konto.spitzname}“</small>}
             </div>
             {bildWaehlen && <BildAuswahl konto={konto} setKonto={setKonto} onFertig={() => setBildWaehlen(false)} />}
             <small className="einsatz-eintrag__zeile">
               {ROLLEN_LABELS[konto.rolle]} · dabei seit {new Date(konto.erstellt).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' })}
             </small>
-            <div>
-              <span className="ausbau-karte__kategorie">Abzeichen</span>
-              {istGruendungsSpieler(konto)
-                ? <p>🎖️ <strong>Gründungs-Spieler</strong> – schon in der Alpha dabei.</p>
-                : <p className="einsatz-eintrag__zeile">Noch keine Abzeichen.</p>}
-            </div>
+            <AbzeichenListe konto={konto} werte={abzeichenWerte} />
           </>
         )}
       </section>
@@ -316,6 +316,28 @@ function BildAuswahl({ konto, setKonto, onFertig }: { konto: Konto; setKonto: (k
         <small className="einsatz-eintrag__zeile">Eigene Bilder prüft erst das Team – bis zur Freigabe sehen andere Spieler die Standardfigur. Bitte nichts Anstößiges.</small>
       </div>
 
+    </div>
+  );
+}
+
+/** Erreichte Abzeichen und die, die man noch holen kann */
+function AbzeichenListe({ konto, werte }: { konto: Konto; werte: AbzeichenWerte }) {
+  const erreicht = getErreichteAbzeichen(konto, werte);
+  const offen = getOffeneAbzeichen(konto, werte);
+  return (
+    <div>
+      <span className="ausbau-karte__kategorie">Abzeichen</span>
+      {erreicht.length === 0 && <p className="einsatz-eintrag__zeile">Noch keine Abzeichen.</p>}
+      <ul className="abzeichen-liste">
+        {erreicht.map((abzeichen) => (
+          <li key={abzeichen.id}><span aria-hidden="true">{abzeichen.symbol}</span> <strong>{abzeichen.titel}</strong> – {abzeichen.text}</li>
+        ))}
+        {offen.map((abzeichen) => (
+          <li key={abzeichen.id} className="abzeichen-liste__offen">
+            <span aria-hidden="true">{abzeichen.symbol}</span> {abzeichen.titel} – {abzeichen.text} <small>(noch offen)</small>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

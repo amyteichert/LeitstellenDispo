@@ -1062,6 +1062,7 @@ Dein Guthaben: ${balance.toLocaleString('de-DE')} €`)) return;
                   guthaben: balance,
                   ruf: spiel.ruf,
                 }}
+                abzeichenWerte={{ einsaetze: spiel.laufbahn.einsaetze, perfekt: spiel.laufbahn.perfekt }}
                 onFehlerMelden={() => setFehlerMeldenOffen(true)}
                 onZurAnmeldung={zurAnmeldung}
               />

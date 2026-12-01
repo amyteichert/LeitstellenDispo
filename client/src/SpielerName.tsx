@@ -1,18 +1,19 @@
-import { istGruendungsSpieler, type Konto } from '@leitstellendispo/shared';
+import { getSichtbareAbzeichen, type AbzeichenWerte, type Konto } from '@leitstellendispo/shared';
 
 /**
  * Name eines Spielers mit seinen Abzeichen. Überall verwenden, wo andere Spieler einen Namen sehen
- * (Team, später Gruppen und Bestenliste) – so erscheinen Abzeichen einheitlich.
+ * (Team, Bestenliste, später Gruppen) – so erscheinen Abzeichen einheitlich.
+ * Ohne `werte` erscheinen nur Abzeichen, die nicht an Spielwerten hängen (z. B. Gründungs-Spieler).
  */
-export default function SpielerName({ konto }: { konto: Pick<Konto, 'name' | 'erstellt'> }) {
+export default function SpielerName({ konto, werte = null }: { konto: Pick<Konto, 'name' | 'erstellt'>; werte?: AbzeichenWerte | null }) {
   return (
     <span className="spieler-name">
       <strong>{konto.name}</strong>
-      {istGruendungsSpieler(konto) && (
-        <span className="abzeichen" title="Gründungs-Spieler – schon in der Alpha dabei" aria-label="Gründungs-Spieler">
-          🎖️
+      {getSichtbareAbzeichen(konto, werte).map((abzeichen) => (
+        <span key={abzeichen.id} className="abzeichen" title={`${abzeichen.titel} – ${abzeichen.text}`} aria-label={abzeichen.titel}>
+          {abzeichen.symbol}
         </span>
-      )}
+      ))}
     </span>
   );
 }

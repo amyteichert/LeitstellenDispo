@@ -856,7 +856,7 @@ a.anmeldung__link { text-align: center; }
   .tab-leiste--kopf { display: none; }
 }
 
-/* Spielername mit Abzeichen (Team, später Gruppen) */
+/* Spielername mit Abzeichen (Team, Bestenliste, Profil) */
 .spieler-name {
   display: inline-flex;
   align-items: center;
@@ -867,6 +867,24 @@ a.anmeldung__link { text-align: center; }
   font-size: 0.95em;
   line-height: 1;
   cursor: help;
+}
+
+/* Abzeichen im eigenen Profil: erreichte normal, offene blass */
+.abzeichen-liste {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.abzeichen-liste__offen {
+  color: var(--color-text-muted);
+}
+
+.abzeichen-liste__offen > span {
+  filter: grayscale(1);
+  opacity: 0.55;
 }
 
 /* „Unsicher? Als Gast spielen“ unter der Anmeldung */
