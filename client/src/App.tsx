@@ -55,6 +55,7 @@ import { KarteEinsatzLeiste, KarteEinsatzPanel } from './views/KarteEinsatzOverl
 import RufFenster from './views/RufFenster';
 import LaufbahnFenster, { BefoerderungFenster } from './views/LaufbahnFenster';
 import WetterFenster from './views/WetterFenster';
+import TagesaufgabenFenster from './views/TagesaufgabenFenster';
 import FinanzenView from './views/FinanzenView';
 import StatistikView from './views/StatistikView';
 import BestenlisteView from './views/BestenlisteView';
@@ -105,6 +106,7 @@ function App({ konto, onAbmelden, gast = false, setKonto }: {
   // Einsatz, dessen Kurzinfo gerade als schwebendes Fenster auf der Karte angezeigt wird
   const [mapIncidentId, setMapIncidentId] = useState<string | null>(null);
   const [rufFensterOffen, setRufFensterOffen] = useState(false);
+  const [aufgabenFensterOffen, setAufgabenFensterOffen] = useState(false);
   const [laufbahnFensterOffen, setLaufbahnFensterOffen] = useState(false);
   const [wetterFensterOffen, setWetterFensterOffen] = useState(false);
   const [wacheKaufenOffen, setWacheKaufenOffen] = useState(false);
@@ -544,6 +546,21 @@ Dein Guthaben: ${balance.toLocaleString('de-DE')} €`)) return;
           <button type="button" className="einsatz-hinweis__schliessen" onClick={spiel.grosslagenMeldungenGesehen} aria-label="Schließen">✕</button>
         </div>
       )}
+      {spiel.aufgabenMeldungen.length > 0 && spiel.erfolgsMeldungen.length === 0 && spiel.grosslagenMeldungen.length === 0 && (
+        <div className="erfolg-meldung" role="status" aria-live="polite">
+          <button type="button" className="erfolg-meldung__inhalt" onClick={() => { spiel.aufgabenMeldungenGesehen(); setAufgabenFensterOffen(true); }}>
+            <span aria-hidden>📋</span>
+            <span>
+              <strong>{spiel.aufgabenMeldungen.length === 1 ? `Tagesaufgabe erledigt: ${spiel.aufgabenMeldungen[0].titel}` : `${spiel.aufgabenMeldungen.length} Tagesaufgaben erledigt`}</strong>
+              <small>
+                +{spiel.aufgabenMeldungen.reduce((summe, m) => summe + m.belohnung, 0).toLocaleString('de-DE')} €
+                {' · '}+{spiel.aufgabenMeldungen.reduce((summe, m) => summe + m.xp, 0).toLocaleString('de-DE')} EP · antippen für deine Aufgaben
+              </small>
+            </span>
+          </button>
+          <button type="button" className="einsatz-hinweis__schliessen" onClick={spiel.aufgabenMeldungenGesehen} aria-label="Schließen">✕</button>
+        </div>
+      )}
       {hinweise.length > 0 && (
         <div className="einsatz-hinweise" role="status" aria-live="polite">
           {hinweise.map((hinweis) => (
@@ -641,6 +658,19 @@ Dein Guthaben: ${balance.toLocaleString('de-DE')} €`)) return;
             >
               <Piktogramm name={einstellungen.einsatzPause ? 'weiter' : 'pause'} />
               {einstellungen.einsatzPause && <span className="status-chip__label">Pausiert</span>}
+            </button>
+          )}
+          {spiel.tagesaufgaben && (
+            <button
+              type="button"
+              className={`chip ruf-chip status-chip aufgaben-chip${spiel.tagesaufgaben.bonusErhalten ? ' aufgaben-chip--fertig' : ''}`}
+              title="Tagesaufgaben – antippen für deine Ziele heute"
+              onClick={() => setAufgabenFensterOffen(true)}
+            >
+              <Piktogramm name="aufgaben" />
+              <span className="status-chip__wert aufgaben-chip__wert">
+                {spiel.tagesaufgaben.aufgaben.filter((aufgabe) => aufgabe.erledigt).length}/{spiel.tagesaufgaben.aufgaben.length}
+              </span>
             </button>
           )}
           {spiel.locations.some((location) => location.type === 'station') && (
@@ -761,6 +791,9 @@ Dein Guthaben: ${balance.toLocaleString('de-DE')} €`)) return;
       {fehlerMeldenOffen && <FehlerMelden ansicht={currentView} onClose={() => setFehlerMeldenOffen(false)} />}
 
       {wetterFensterOffen && <WetterFenster wetter={wetter} onClose={() => setWetterFensterOffen(false)} />}
+      {aufgabenFensterOffen && (
+        <TagesaufgabenFenster stand={spiel.tagesaufgaben} rangStufe={getRang(spiel.laufbahn.xp).stufe} onClose={() => setAufgabenFensterOffen(false)} />
+      )}
 
       {laufbahnFensterOffen && <LaufbahnFenster laufbahn={spiel.laufbahn} onClose={() => setLaufbahnFensterOffen(false)} />}
       {spiel.befoerderung && <BefoerderungFenster rang={spiel.befoerderung} onClose={spiel.befoerderungGesehen} />}

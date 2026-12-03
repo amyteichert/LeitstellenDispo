@@ -17,6 +17,7 @@ import { getFahrzeugTyp, getFehlendeQualifikationen, type Qualifikation } from '
 import { LAUFBAHN_START, erstelleLaufbahnFuerBestand, istGueltigeLaufbahn, type Laufbahn } from './laufbahn.js';
 import type { FinanceTransaction, MapLocation, Vehicle } from './typen.js';
 import { istGueltigerKredit, type Kredit } from './kredite.js';
+import { istGueltigerTagesaufgabenStand, type TagesaufgabenStand } from './tagesaufgaben.js';
 
 /** Wird erhöht, wenn sich der Aufbau des Spielstands ändert (ältere Versionen werden migriert). */
 export const SPIELSTAND_VERSION = 5;
@@ -48,6 +49,8 @@ export interface Spielstand {
   grafiken?: GrafikAuswahl;
   /** Laufender Kredit – fehlt/`null` = keiner */
   kredit?: Kredit | null;
+  /** Tagesaufgaben des aktuellen (oder letzten gespielten) Tages – fehlt = werden beim Start erstellt */
+  tagesaufgaben?: TagesaufgabenStand;
   /**
    * Werte für die Bestenliste, die der Server beim Speichern selbst setzt (geprüfter Fuhrpark/Wachenbestand).
    * Wird nie vom Spiel gesetzt – ein manipulierter Wert wird beim nächsten Speichern überschrieben.
@@ -208,6 +211,10 @@ function pruefeStruktur(spielstand: Spielstand | null): Spielstand | null {
   // Ein kaputter Kredit darf weder das Spiel abstürzen lassen noch Geld erzeugen – er wird verworfen
   if (spielstand.kredit !== undefined && spielstand.kredit !== null && !istGueltigerKredit(spielstand.kredit)) {
     spielstand = { ...spielstand, kredit: null };
+  }
+  // Kaputte Tagesaufgaben werden verworfen (das Spiel erstellt dann neue für heute)
+  if (spielstand.tagesaufgaben !== undefined && !istGueltigerTagesaufgabenStand(spielstand.tagesaufgaben)) {
+    spielstand = { ...spielstand, tagesaufgaben: undefined };
   }
   return ergaenzeLaufbahn(entferneVerwaisteFahrzeuge(spielstand));
 }

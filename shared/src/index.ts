@@ -38,3 +38,4 @@ export * from './abzeichen.js';
 export * from './kredite.js';
 export * from './grosslagen.js';
 export * from './saison.js';
+export * from './tagesaufgaben.js';

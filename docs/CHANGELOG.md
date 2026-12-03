@@ -6,6 +6,23 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [Unreleased] – Tagesaufgaben
+
+### Neu
+- **Tagesaufgaben**: Jeden Tag drei Ziele, z. B. „Schließe 12 Einsätze ab“, „Lösche 4 Brände“, „Verdiene 8.000 € mit Einsätzen“
+  oder „Schließe 3 Einsätze mit Notarzt ab“. Jede erledigte Aufgabe bringt sofort Geld und EP, wer alle drei schafft,
+  bekommt zusätzlich den **Tagesbonus** (doppelte Belohnung).
+- Ziele und Belohnungen wachsen mit dem Rang (Rang 1: 1.500 € je Aufgabe, Rang 7: 12.000 €). Es kommen nur Aufgaben,
+  die zu den eigenen Wachen passen (keine Brände ohne Feuerwache, Notarzt-Aufgaben erst ab Rang 2), im Winter auch
+  „Arbeite Wintereinsätze ab“.
+- Neue Aufgaben gibt es um Mitternacht (deutsche Zeit). Alle Spieler mit gleichem Rang und gleichen Wachenarten haben
+  am selben Tag dieselben Aufgaben – gut zum Austauschen im Discord.
+- Kopfzeile: neuer Knopf mit Fortschritt (z. B. „1/3“), antippen öffnet die Aufgaben mit Fortschrittsbalken, Belohnung
+  und Zeit bis zu den nächsten Aufgaben. Eine Einblendung meldet jede erledigte Aufgabe.
+- Belohnungen werden als normale Einnahme gebucht („Tagesaufgabe – …“, „Tagesbonus – …“). Kaputte oder manipulierte
+  Aufgaben im Spielstand werden beim Laden verworfen (überhöhte Belohnungen eingeschlossen).
+- Logik in `shared/src/tagesaufgaben.ts`, Spielstand-Feld `tagesaufgaben`.
+
 ## [Unreleased] – Winter-Update: Wintereinsätze
 
 ### Neu

@@ -133,6 +133,14 @@ import {
   type Krankenhaus,
   type SpielEinsatz,
   type StationKind,
+  aktuelleTagesaufgaben,
+  deutscherTag,
+  findeEinsatzVorlage,
+  zaehleTagesaufgaben,
+  TAGESAUFGABE_LABEL,
+  TAGESBONUS_LABEL,
+  type AufgabenKontext,
+  type TagesaufgabenStand,
 } from '@leitstellendispo/shared';
 import { getEinstellungen } from './einstellungen';
 import { bestaetigeKorrekturen, holeSchichtzulage, ladeKorrekturen } from './konto';
@@ -196,6 +204,12 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
   const [personal, setPersonal] = useState<Mitarbeiter[]>(startSpiel.personal ?? []);
   const [laufbahn, setLaufbahn] = useState<Laufbahn>(startSpiel.laufbahn ?? LAUFBAHN_START);
   const [kredit, setKredit] = useState<Kredit | null>(startSpiel.kredit ?? null);
+  const [tagesaufgaben, setTagesaufgaben] = useState<TagesaufgabenStand | undefined>(startSpiel.tagesaufgaben);
+  // Für das Anzählen im Tick immer den aktuellsten Stand verwenden (wie beim Ruf)
+  const tagesaufgabenRef = useRef(tagesaufgaben);
+  tagesaufgabenRef.current = tagesaufgaben;
+  // Gerade erledigte Tagesaufgaben – Einblendung, bis der Spieler sie wegklickt
+  const [aufgabenMeldungen, setAufgabenMeldungen] = useState<{ titel: string; belohnung: number; xp: number }[]>([]);
   const [belohnungen, setBelohnungen] = useState<Belohnung[]>([]);
   const [befoerderung, setBefoerderung] = useState<Rang | null>(null);
   const [erfolgsMeldungen, setErfolgsMeldungen] = useState<Erfolg[]>([]);
@@ -204,6 +218,8 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
   // Für die Abrechnung im Tick immer den aktuellsten Ruf verwenden
   const rufRef = useRef(ruf);
   rufRef.current = ruf;
+  const laufbahnRef = useRef(laufbahn);
+  laufbahnRef.current = laufbahn;
   const [nowMs, setNowMs] = useState(Date.now());
   // Erst nach dem Laden wird gespeichert und werden Einsätze erzeugt (sonst würde ein leerer Stand den gespeicherten überschreiben)
   const [spielstandGeladen, setSpielstandGeladen] = useState(false);
@@ -437,6 +453,7 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
     setGrafiken(spielstand.grafiken ?? {});
     setKostenAbgerechnetBis(spielstand.kostenAbgerechnetBis);
     setKredit(spielstand.kredit ?? null);
+    setTagesaufgaben(spielstand.tagesaufgaben);
     // Nach dem Laden neu einlesen, ohne alte Meldungen und Status nochmal zu funken
     statusStand.current = null;
     bekannteMeldungen.current = null;
@@ -486,10 +503,11 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
         aao,
         grafiken,
         kredit,
+        tagesaufgaben,
       });
     }, 1000);
     return () => clearTimeout(timeout);
-  }, [spielstandGeladen, balance, transactions, locations, vehicles, incidents, completedIncidentHistory, krankenhaeuser, ruf, laufbahn, personal, funk, kostenAbgerechnetBis, aao, grafiken, kredit]);
+  }, [spielstandGeladen, balance, transactions, locations, vehicles, incidents, completedIncidentHistory, krankenhaeuser, ruf, laufbahn, personal, funk, kostenAbgerechnetBis, aao, grafiken, kredit, tagesaufgaben]);
 
   // Buchungsliste begrenzen: Ältere Buchungen werden zu Sammelbuchungen zusammengefasst,
   // damit der Spielstand nicht endlos wächst (die Summen in den Finanzen bleiben dabei richtig).
@@ -680,12 +698,50 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
           addTransaction('Einnahme', `Leistungsbonus – ${formatEinsatzTitel(incident)}`, incident.bewertung.bonus);
         }
       });
+      zaehleAufTagesaufgaben(abrechnung.einsaetze);
       optionenRef.current.onEinsaetzeAbgeschlossen?.(ergebnis.abgeschlossen.map((incident) => incident.id));
     }
     if (ergebnis.verfallen.length > 0) {
       optionenRef.current.onEinsaetzeVerfallen?.(ergebnis.verfallen.map((incident) => incident.id));
     }
   }, [incidents, vehicles, nowMs, locations, krankenhaeuser]);
+
+  // Tagesaufgaben: zum Tageswechsel (Mitternacht deutscher Zeit) und beim ersten Start neue Aufgaben
+  const tagesaufgabenKontext = (): AufgabenKontext => ({
+    rangStufe: getRang(laufbahnRef.current.xp).stufe,
+    wachenArten: [...new Set(locations.filter((l) => l.type === 'station').map((l) => l.stationKind ?? 'Rettungswache'))],
+  });
+  useEffect(() => {
+    if (!spielstandGeladen || !locations.some((location) => location.type === 'station')) return;
+    const aktuell = aktuelleTagesaufgaben(tagesaufgabenRef.current, nowMs, tagesaufgabenKontext());
+    if (aktuell !== tagesaufgabenRef.current) {
+      tagesaufgabenRef.current = aktuell;
+      setTagesaufgaben(aktuell);
+    }
+  }, [spielstandGeladen, nowMs, locations]);
+
+  /** Abgeschlossene Einsätze auf die Tagesaufgaben anrechnen und Belohnungen buchen */
+  const zaehleAufTagesaufgaben = (einsaetze: AbgeschlossenerSpielEinsatz[]) => {
+    const stand = tagesaufgabenRef.current;
+    if (!stand || stand.tag !== deutscherTag(Date.now())) return;
+    const rangStufe = getRang(laufbahnRef.current.xp).stufe;
+    const ergebnis = zaehleTagesaufgaben(stand, einsaetze.map((einsatz) => ({
+      ...einsatz,
+      saison: einsatz.vorlageId ? findeEinsatzVorlage(einsatz.vorlageId)?.saison : undefined,
+    })), rangStufe);
+    if (ergebnis.stand === stand) return;
+    tagesaufgabenRef.current = ergebnis.stand;
+    setTagesaufgaben(ergebnis.stand);
+    const gutschriften = [
+      ...ergebnis.neuErledigt.map((aufgabe) => ({ titel: aufgabe.titel, label: `${TAGESAUFGABE_LABEL} – ${aufgabe.titel}`, belohnung: aufgabe.belohnung, xp: aufgabe.xp })),
+      ...(ergebnis.bonus ? [{ titel: 'Tagesbonus: alle Aufgaben erledigt!', label: TAGESBONUS_LABEL, ...ergebnis.bonus }] : []),
+    ];
+    if (gutschriften.length === 0) return;
+    setBalance((cur) => cur + gutschriften.reduce((summe, g) => summe + g.belohnung, 0));
+    setLaufbahn((cur) => ({ ...cur, xp: cur.xp + gutschriften.reduce((summe, g) => summe + g.xp, 0) }));
+    gutschriften.forEach((g) => addTransaction('Einnahme', g.label, g.belohnung));
+    setAufgabenMeldungen((cur) => [...cur, ...gutschriften.map(({ titel, belohnung, xp }) => ({ titel, belohnung, xp }))]);
+  };
 
   const completedIncidentStats = useMemo(() => {
     const total = completedIncidentHistory.length;
@@ -1247,6 +1303,9 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
     erfolgsMeldungenGesehen: () => setErfolgsMeldungen([]),
     grosslagenMeldungen,
     grosslagenMeldungenGesehen: () => setGrosslagenMeldungen([]),
+    tagesaufgaben,
+    aufgabenMeldungen,
+    aufgabenMeldungenGesehen: () => setAufgabenMeldungen([]),
     nowMs,
     addVehicle,
     buyVehicle,

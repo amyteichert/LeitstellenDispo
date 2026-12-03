@@ -1,7 +1,7 @@
 // Schlichte Linien-Symbole (16 px, Farbe = Textfarbe) für Kopfzeile und Anmeldung – ruhiger als Emojis
 import type { ReactNode } from 'react';
 
-export type SymbolName = 'geld' | 'stern' | 'wetter' | 'funk' | 'einsatz' | 'wache' | 'krankenhaus' | 'karte' | 'einstellungen' | 'pause' | 'weiter' | 'menue';
+export type SymbolName = 'geld' | 'stern' | 'wetter' | 'funk' | 'einsatz' | 'wache' | 'krankenhaus' | 'karte' | 'einstellungen' | 'pause' | 'weiter' | 'menue' | 'aufgaben';
 
 const PFADE: Record<SymbolName, ReactNode> = {
   geld: (
@@ -60,6 +60,14 @@ const PFADE: Record<SymbolName, ReactNode> = {
   pause: <path d="M5.5 3v10M10.5 3v10" />,
   weiter: <path d="M5 2.8v10.4L13 8z" />,
   menue: <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />,
+  aufgaben: (
+    <>
+      <rect x="3" y="2.5" width="10" height="12" rx="1.5" />
+      <path d="M6 2.5v-1h4v1" />
+      <path d="M5.5 7l1 1 2-2M5.5 11l1 1 2-2" />
+      <path d="M10 7.2h1M10 11.2h1" />
+    </>
+  ),
 };
 
 export function Piktogramm({ name, groesse = 16 }: { name: SymbolName; groesse?: number }) {
