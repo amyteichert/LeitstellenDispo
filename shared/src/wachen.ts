@@ -6,7 +6,7 @@ import type { MapLocation, Vehicle, WachenArt } from './typen.js';
 
 export const STELLPLATZ_CONFIG = {
   /** Stellplätze einer neuen Wache */
-  basis: { Rettungswache: 2, Feuerwache: 3 } as Record<WachenArt, number>,
+  basis: { Rettungswache: 2, Feuerwache: 3, Polizeiwache: 3 } satisfies Record<WachenArt, number>,
   /** So oft kann eine Wache erweitert werden */
   maxErweiterungen: 8,
   /** Preis der ersten Erweiterung … */
@@ -31,7 +31,7 @@ export const WACHEN_LOGO_FARBEN = [
 
 export const istLogoFarbe = (farbe: unknown): farbe is string => typeof farbe === 'string' && /^#[0-9a-f]{6}$/i.test(farbe);
 
-/** Symbole fürs Wachen-Logo – „standard“ = Bild der Wachenart (Feuerwache/Rettungswache) */
+/** Symbole fürs Wachen-Logo – „standard“ = Bild der Wachenart (Feuerwache/Rettungswache/Polizeiwache) */
 export const WACHEN_LOGO_SYMBOLE = [
   { id: 'standard', name: 'Standard' },
   { id: 'leiter', name: 'Leiter' },
@@ -152,7 +152,9 @@ export type SonderErweiterungId =
   | 'logistik'
   | 'gefahrgut'
   | 'wasserrettung'
-  | 'hoehenrettung';
+  | 'hoehenrettung'
+  | 'diensthundestaffel'
+  | 'bereitschaftspolizei';
 
 export interface SonderErweiterung {
   id: SonderErweiterungId;
@@ -171,6 +173,8 @@ export const SONDER_ERWEITERUNGEN: SonderErweiterung[] = [
   { id: 'gefahrgut', name: 'Gefahrgutzug', text: 'Ausrüstung und Lager für Gefahrgut- und Messfahrzeuge.', wachenArt: 'Feuerwache', preis: 60000 },
   { id: 'wasserrettung', name: 'Wasserrettung', text: 'Bootshalle und Tauchausrüstung.', wachenArt: 'Feuerwache', preis: 40000 },
   { id: 'hoehenrettung', name: 'Höhenrettung', text: 'Übungsturm und Seiltechnik für die Höhenrettungsgruppe.', wachenArt: 'Feuerwache', preis: 45000 },
+  { id: 'diensthundestaffel', name: 'Diensthundestaffel', text: 'Zwinger und Auslauf – Voraussetzung für Diensthundeführer.', wachenArt: 'Polizeiwache', preis: 25000 },
+  { id: 'bereitschaftspolizei', name: 'Bereitschaftspolizei', text: 'Halle und Unterkünfte für Gruppenkraftwagen der Bereitschaftspolizei.', wachenArt: 'Polizeiwache', preis: 40000 },
 ];
 
 export const getSonderErweiterung = (id: string) => SONDER_ERWEITERUNGEN.find((eintrag) => eintrag.id === id);

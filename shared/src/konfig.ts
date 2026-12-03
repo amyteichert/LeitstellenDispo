@@ -17,7 +17,7 @@ export const GAME_CONFIG = {
   /** Vergütung je Patient, der ins Krankenhaus transportiert wird (Transporte werden abgerechnet) */
   transportVerguetung: 120,
   /** Bis die Besatzung im Fahrzeug sitzt und losfährt (Sekunden) */
-  ausrueckzeitSekunden: { Rettungsdienst: 30, Feuerwehr: 60 },
+  ausrueckzeitSekunden: { Rettungsdienst: 30, Feuerwehr: 60, Polizei: 20 },
   /** Straßenweg ≈ Luftlinie × Faktor (typischer Wert für Stadt und Land) */
   strassenUmwegFaktor: 1.35, // nur ohne Straßen-Routing (OSRM), siehe docs/OSRM.md
   /** Die Arbeit vor Ort dauert so viel länger als die Vorlage angibt (realistischeres Tempo) */

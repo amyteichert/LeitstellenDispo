@@ -15,7 +15,8 @@ export type EinsatzSymbol =
   | 'wasser'
   | 'tier'
   | 'tuer'
-  | 'krankentransport';
+  | 'krankentransport'
+  | 'polizei';
 
 /** Reihenfolge zählt: Die erste passende Regel gewinnt (z. B. „Baum auf PKW“ = Baum, nicht Verkehrsunfall). */
 const MELDEBILD_REGELN: Array<[RegExp, EinsatzSymbol]> = [
@@ -36,5 +37,6 @@ export function getEinsatzSymbol(einsatz: Pick<Einsatz, 'stichwort' | 'meldebild
   if (regel) return regel[1];
   if (stichwort.startsWith('B')) return 'brand';
   if (stichwort.startsWith('TH')) return 'technik';
+  if (stichwort.startsWith('POL')) return 'polizei';
   return 'patient';
 }

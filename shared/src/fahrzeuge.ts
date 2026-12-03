@@ -11,7 +11,8 @@ import type { SonderErweiterungId } from './wachen.js';
 export type FahrzeugKategorie =
   | 'RTW' | 'NEF' | 'KTW' | 'ITW' | 'RTH' | 'LNA' | 'OrgL' | 'GW-San'
   | 'Löschfahrzeug' | 'Drehleiter' | 'Rüstwagen' | 'Einsatzleitwagen' | 'Einsatzleitwagen 2'
-  | 'MTW' | 'GW-A' | 'GW-Öl' | 'Schlauchwagen' | 'GW-L2' | 'Kran' | 'GW-G' | 'GW-Mess' | 'Wasserrettung' | 'Höhenrettung';
+  | 'MTW' | 'GW-A' | 'GW-Öl' | 'Schlauchwagen' | 'GW-L2' | 'Kran' | 'GW-G' | 'GW-Mess' | 'Wasserrettung' | 'Höhenrettung'
+  | 'FuStW' | 'Diensthund' | 'GruKw' | 'Polizeiführung';
 
 /** Was ein Fahrzeug kann. Bewusst wenige – nur was die Spiellogik aktuell nutzt. */
 export type Faehigkeit =
@@ -38,7 +39,11 @@ export type Faehigkeit =
   | 'gefahrgut'
   | 'messtechnik'
   | 'wasserrettung'
-  | 'absturzsicherung';
+  | 'absturzsicherung'
+  | 'streifendienst'
+  | 'diensthund'
+  | 'bereitschaftspolizei'
+  | 'polizeifuehrung';
 
 export const FAEHIGKEIT_LABELS: Record<Faehigkeit, string> = {
   brandbekaempfung: 'Brandbekämpfung',
@@ -65,6 +70,10 @@ export const FAEHIGKEIT_LABELS: Record<Faehigkeit, string> = {
   messtechnik: 'Messen von Schadstoffen',
   wasserrettung: 'Wasserrettung',
   absturzsicherung: 'Spezielle Höhenrettung',
+  streifendienst: 'Streifendienst, Unfallaufnahme, Festnahmen',
+  diensthund: 'Personensuche und Festnahme mit Diensthund',
+  bereitschaftspolizei: 'Absperrung und Einsatz in geschlossenen Einheiten',
+  polizeifuehrung: 'Führung größerer Polizeieinsätze',
 };
 
 /** Qualifikationen des Personals – nur die, die ein Fahrzeug zwingend braucht. */
@@ -81,7 +90,9 @@ export type Qualifikation =
   | 'pilot'
   | 'gefahrgut'
   | 'wasserrettung'
-  | 'hoehenretter';
+  | 'hoehenretter'
+  | 'diensthundefuehrer'
+  | 'polizei_fuehrung';
 
 export const QUALIFIKATION_LABELS: Record<Qualifikation, string> = {
   rettungssanitaeter: 'Rettungssanitäter',
@@ -97,6 +108,8 @@ export const QUALIFIKATION_LABELS: Record<Qualifikation, string> = {
   gefahrgut: 'Gefahrgut (ABC)',
   wasserrettung: 'Wasserretter',
   hoehenretter: 'Höhenretter',
+  diensthundefuehrer: 'Diensthundeführer',
+  polizei_fuehrung: 'Polizeiführer',
 };
 
 /** Höhere Qualifikationen schließen niedrigere ein (z. B. darf ein Notfallsanitäter auch KTW fahren). */
@@ -324,6 +337,30 @@ export const FAHRZEUG_TYPEN: FahrzeugTyp[] = [
     keinStartfahrzeug: true, brauchtErweiterung: 'hoehenrettung',
     beschreibung: 'Seiltechnik für Rettungen von Kränen, Masten und aus Schächten – wo die Drehleiter nicht hinkommt.',
   },
+  // ---- Polizei ----
+  {
+    typ: 'FuStW', bezeichnung: 'Funkstreifenwagen', kategorie: 'FuStW', organisation: 'Polizei', wachenArt: 'Polizeiwache',
+    preis: 3000, geschwindigkeitKmh: 75, besatzung: 2, faehigkeiten: ['streifendienst'],
+    beschreibung: 'Das Arbeitstier der Polizei: Streife, Unfallaufnahme, Streitschlichtung und Festnahmen. Schnell und günstig.',
+  },
+  {
+    typ: 'DHuFüKw', bezeichnung: 'Diensthundeführerkraftwagen', kategorie: 'Diensthund', organisation: 'Polizei', wachenArt: 'Polizeiwache',
+    preis: 4500, geschwindigkeitKmh: 70, besatzung: 1, faehigkeiten: ['diensthund', 'streifendienst'], pflichtQualifikationen: ['diensthundefuehrer'],
+    keinStartfahrzeug: true, brauchtErweiterung: 'diensthundestaffel',
+    beschreibung: 'Diensthundeführer mit Spür- oder Schutzhund – für Vermisstensuchen, Einbrüche und flüchtige Täter.',
+  },
+  {
+    typ: 'GruKw', bezeichnung: 'Gruppenkraftwagen', kategorie: 'GruKw', organisation: 'Polizei', wachenArt: 'Polizeiwache',
+    preis: 6000, geschwindigkeitKmh: 65, besatzung: 9, faehigkeiten: ['bereitschaftspolizei'],
+    keinStartfahrzeug: true, brauchtErweiterung: 'bereitschaftspolizei',
+    beschreibung: 'Eine ganze Gruppe Einsatzkräfte der Bereitschaftspolizei – für Demonstrationen, Fußballspiele, Absperrungen und Randale.',
+  },
+  {
+    typ: 'leBefKw', bezeichnung: 'Leichter Befehlskraftwagen', kategorie: 'Polizeiführung', organisation: 'Polizei', wachenArt: 'Polizeiwache',
+    preis: 6500, geschwindigkeitKmh: 70, besatzung: 3, faehigkeiten: ['polizeifuehrung'], pflichtQualifikationen: ['polizei_fuehrung'],
+    keinStartfahrzeug: true,
+    beschreibung: 'Führungsfahrzeug für größere Polizeilagen: Banküberfall, Großveranstaltung, Großschadenslagen.',
+  },
 ];
 
 export function getFahrzeugTyp(typ?: string): FahrzeugTyp | undefined {
@@ -452,6 +489,9 @@ const EINFACHE_KLASSEN: Array<[FahrzeugKategorie, string]> = [
   ['GW-Mess', 'GW-Mess/CBRN-ErkW'],
   ['Wasserrettung', 'GW-Wasserrettung'],
   ['Höhenrettung', 'GW-Höhenrettung'],
+  ['Diensthund', 'DHuFüKw'],
+  ['GruKw', 'GruKw'],
+  ['Polizeiführung', 'leBefKw'],
 ];
 
 interface BedarfsKlassenInfo {
@@ -477,6 +517,8 @@ export const BEDARFS_KLASSEN: Record<BedarfsKlasse, BedarfsKlassenInfo> = {
   'Technische Hilfe': { label: 'LF/HLF/RW (Techn. Hilfe)', faehigkeit: 'technische_hilfe' },
   /** Schere und Spreizer für eingeklemmte Personen: nur HLF und Rüstwagen */
   Rettungsgerät: { label: 'HLF/RW (Rettungsgerät)', faehigkeit: 'rettungsgeraet' },
+  /** Eine Streife: jeder Streifenwagen, der Diensthundeführer kann notfalls auch Streife fahren */
+  FuStW: { label: 'FuStW', kategorien: ['FuStW', 'Diensthund'] },
   /** Krankentransport kann ein KTW oder ein RTW übernehmen */
   Krankentransport: { label: 'KTW/RTW (Krankentransport)', faehigkeit: 'patiententransport' },
 };

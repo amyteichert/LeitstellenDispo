@@ -5,11 +5,11 @@ import type { BewerberPool } from './personal.js';
 
 export type LocationType = 'station' | 'incident';
 
-export type StationKind = 'Rettungswache' | 'Feuerwache';
+export type StationKind = 'Rettungswache' | 'Feuerwache' | 'Polizeiwache';
 /** Deutscher Name für dieselbe Sache (früher doppelt definiert) */
 export type WachenArt = StationKind;
 
-export type EinsatzOrganisation = 'Rettungsdienst' | 'Feuerwehr';
+export type EinsatzOrganisation = 'Rettungsdienst' | 'Feuerwehr' | 'Polizei';
 
 export type Koordinaten = [number, number];
 

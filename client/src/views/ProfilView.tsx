@@ -33,7 +33,7 @@ export default function ProfilView({
   konto: Konto;
   gast: boolean;
   setKonto: (konto: Konto) => void;
-  stand: { wachen: number; fahrzeuge: number; personal: number; einsaetze: number; rd: number; fw: number; guthaben: number; ruf: number };
+  stand: { wachen: number; fahrzeuge: number; personal: number; einsaetze: number; rd: number; fw: number; pol?: number; guthaben: number; ruf: number };
   /** Werte für die Abzeichen – dieselben wie in der Bestenliste (Laufbahn), damit beide gleich zählen */
   abzeichenWerte: AbzeichenWerte;
   onFehlerMelden: () => void;
@@ -46,7 +46,7 @@ export default function ProfilView({
     ['Wachen', String(stand.wachen)],
     ['Fahrzeuge', String(stand.fahrzeuge)],
     ['Personal', String(stand.personal)],
-    ['Einsätze abgeschlossen', `${stand.einsaetze} (RD ${stand.rd} · FW ${stand.fw})`],
+    ['Einsätze abgeschlossen', `${stand.einsaetze} (RD ${stand.rd} · FW ${stand.fw}${stand.pol ? ` · POL ${stand.pol}` : ''})`],
   ];
 
   return (

@@ -93,6 +93,7 @@ html[data-design='schwarz'] .topbar::after {
 /* Karte: offene Einsätze pulsieren ruhig, eskalierte leuchten rot */
 .incident-marker--offen .kennzeichen { animation: incident-pulse 2.4s ease-out infinite; }
 .incident-marker--fw .kennzeichen { border-radius: 4px; }
+.incident-marker--pol .kennzeichen { border-radius: 30%; }
 .incident-marker--eskaliert .kennzeichen {
   outline: 2px solid var(--status-bearbeitung);
   box-shadow: 0 0 10px rgba(229, 72, 77, 0.7);
@@ -103,7 +104,7 @@ html[data-design='schwarz'] .topbar::after {
 }
 
 /* Fahrzeuge auf der Karte: nur das Fahrzeugbild auf heller Plakette.
-   Unterstrich = Organisation (Feuerwehr rot, Rettungsdienst gelb), Punkt oben rechts = Fahrtstatus */
+   Unterstrich = Organisation (Feuerwehr rot, Rettungsdienst gelb, Polizei blau), Punkt oben rechts = Fahrzeugstatus */
 .vehicle-marker span {
   position: relative;
   display: inline-flex;
@@ -116,6 +117,7 @@ html[data-design='schwarz'] .topbar::after {
   cursor: pointer;
 }
 .vehicle-marker--rd span { border-bottom-color: #f5c400; }
+.vehicle-marker--pol span { border-bottom-color: #1d4ed8; }
 .vehicle-marker .fahrzeug-bild--karte {
   width: 52px;
   height: 24px;

@@ -334,7 +334,7 @@ function EinsatzTicker() {
       <h3>Beispiel-Einsätze</h3>
       <ul className="anmeldung__ticker">
         {eintraege.map(({ nr, vorlage }) => (
-          <li key={nr} className={vorlage.organization === 'Feuerwehr' ? 'fw' : 'rd'}>
+          <li key={nr} className={vorlage.organization === 'Feuerwehr' ? 'fw' : vorlage.organization === 'Polizei' ? 'pol' : 'rd'}>
             <strong>{vorlage.stichwort} – {vorlage.meldebild}</strong>
             <small>
               Bedarf: {formatBedarfsListe(vorlage.requiredVehicles.map((bedarf) => ({ category: bedarf.category, anzahl: bedarf.amount })))}

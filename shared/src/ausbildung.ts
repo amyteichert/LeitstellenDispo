@@ -34,6 +34,8 @@ export const LEHRGAENGE: Lehrgang[] = [
   { qualifikation: 'orgl', dauerMs: 2 * TAG, kosten: 4000, wachenArt: 'Rettungswache', voraussetzung: 'notfallsanitaeter' },
   { qualifikation: 'lna', dauerMs: 3 * TAG, kosten: 8000, wachenArt: 'Rettungswache', voraussetzung: 'notarzt' },
   { qualifikation: 'pilot', dauerMs: 7 * TAG, kosten: 15000, wachenArt: 'Rettungswache' },
+  { qualifikation: 'diensthundefuehrer', dauerMs: 2 * TAG, kosten: 2500, wachenArt: 'Polizeiwache' },
+  { qualifikation: 'polizei_fuehrung', dauerMs: 3 * TAG, kosten: 3500, wachenArt: 'Polizeiwache' },
 ];
 
 export const AUSBILDUNG_CONFIG = {

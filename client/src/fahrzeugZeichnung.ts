@@ -21,6 +21,8 @@ interface Zeichnung {
 const FW = { farbe: '#c62828', streifen: '#f5f5f5' };
 const RD = { farbe: '#f8fafc', streifen: '#ea4b1d' };
 const FUEHRUNG_RD = { farbe: '#f8fafc', streifen: '#facc15' };
+/** Polizei: silber-weiß mit blauem Streifen */
+const POL = { farbe: '#eef2f7', streifen: '#1d4ed8' };
 
 const ZEICHNUNGEN: Record<string, Zeichnung> = {
   RTW: { bauform: 'transporter', aufschrift: 'RTW', ...RD },
@@ -55,6 +57,10 @@ const ZEICHNUNGEN: Record<string, Zeichnung> = {
   'CBRN-ErkW': { bauform: 'transporter', aufschrift: 'ErkW', ...FW, zubehoer: ['warntafel'] },
   'GW-Wasserrettung': { bauform: 'lkwKurz', aufschrift: 'GW-W', ...FW, zubehoer: ['boot'] },
   'GW-Höhenrettung': { bauform: 'bus', aufschrift: 'GW-H', ...FW, zubehoer: ['seil'] },
+  FuStW: { bauform: 'pkw', aufschrift: 'POLIZEI', ...POL },
+  'DHuFüKw': { bauform: 'transporter', aufschrift: 'POLIZEI', ...POL },
+  GruKw: { bauform: 'bus', aufschrift: 'POLIZEI', ...POL },
+  leBefKw: { bauform: 'bus', aufschrift: 'POLIZEI', ...POL, zubehoer: ['mast'] },
 };
 
 const REIFEN = '#1f2937';

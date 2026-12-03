@@ -747,8 +747,9 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
     const total = completedIncidentHistory.length;
     const rettungsdienst = completedIncidentHistory.filter((incident) => incident.organization === 'Rettungsdienst').length;
     const feuerwehr = completedIncidentHistory.filter((incident) => incident.organization === 'Feuerwehr').length;
+    const polizei = completedIncidentHistory.filter((incident) => incident.organization === 'Polizei').length;
     const earned = completedIncidentHistory.reduce((sum, incident) => sum + incident.reward + (incident.bewertung?.bonus ?? 0), 0);
-    return { total, rettungsdienst, feuerwehr, earned };
+    return { total, rettungsdienst, feuerwehr, polizei, earned };
   }, [completedIncidentHistory]);
 
   // ---- Aktionen ----
@@ -901,7 +902,7 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
       type: 'station',
       stationKind: wache.stationKind,
       coords: wache.coords,
-      description: wache.stationKind === 'Feuerwache' ? 'Feuerwehr' : 'Rettungsdienst',
+      description: wache.stationKind === 'Feuerwache' ? 'Feuerwehr' : wache.stationKind === 'Polizeiwache' ? 'Polizei' : 'Rettungsdienst',
       details: wache.details.trim() || `Frei platzierbare ${wache.stationKind}`,
       price: stationPrice,
       adresse: wache.adresse,
@@ -1213,6 +1214,7 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
       perfekt: laufbahn.perfekt,
       wachen: wachen.length,
       feuerwachen: wachen.filter((w) => w.stationKind === 'Feuerwache').length,
+      polizeiwachen: wachen.filter((w) => w.stationKind === 'Polizeiwache').length,
       fahrzeuge: vehicles.length,
       fahrzeugTypen: vehicles.map((vehicle) => vehicle.type ?? ''),
       ruf,

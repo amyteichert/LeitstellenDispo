@@ -16,7 +16,7 @@ import {
   type MapLocation,
   type SpielEinsatz,
 } from '@leitstellendispo/shared';
-import { einsatzMarkerHtml, fahrzeugSymbolHtml, krankenhausMarkerHtml, wachenMarkerHtml } from '../Kennzeichen';
+import { einsatzMarkerHtml, fahrzeugSymbolHtml, krankenhausMarkerHtml, organisationsKuerzel, wachenMarkerHtml } from '../Kennzeichen';
 import { getEinstellungen } from '../einstellungen';
 import { BELOHNUNG_ANZEIGE_MS, type Belohnung } from '../useSpiel';
 
@@ -52,7 +52,7 @@ const createGrosslagenSchild = (name: string) =>
 const createIncidentMarkerIcon = (incident: SpielEinsatz, selected: boolean) => {
   const { status } = incident;
   const size = selected ? 32 : 26;
-  const organisation = incident.organization === 'Feuerwehr' ? 'fw' : 'rd';
+  const organisation = organisationsKuerzel(incident.organization);
   return L.divIcon({
     className: `custom-marker incident-marker incident-marker--${status} incident-marker--${organisation} ${istEskaliert(incident) ? 'incident-marker--eskaliert' : ''}`,
     html: einsatzMarkerHtml(incident, INCIDENT_MARKER_COLORS[status], size),
@@ -87,7 +87,7 @@ const FAHRT_LINIEN_FARBEN: Record<FahrzeugFahrt['art'], string> = {
 };
 
 /** Fahrzeug auf der Karte: nur das Fahrzeugbild, der Punkt zeigt den Fahrtstatus – Name und Details beim Antippen */
-const createVehicleMarkerIcon = (art: FahrzeugFahrt['art'], organisation: 'fw' | 'rd', fahrzeug: Vehicle) => L.divIcon({
+const createVehicleMarkerIcon = (art: FahrzeugFahrt['art'], organisation: 'fw' | 'rd' | 'pol', fahrzeug: Vehicle) => L.divIcon({
   className: `vehicle-marker vehicle-marker--${art} vehicle-marker--${organisation}`,
   html: `<span>${fahrzeugSymbolHtml(fahrzeug)}</span>`,
   iconSize: undefined,
@@ -396,7 +396,7 @@ export function Hauptkarte({
       {vehicles.map((vehicle) => {
         const fahrt = getFahrzeugPosition(vehicle, incidents, locations, nowMs);
         if (!fahrt) return null;
-        const organisation = getFahrzeugTyp(vehicle.type)?.organisation === 'Feuerwehr' ? 'fw' : 'rd';
+        const organisation = organisationsKuerzel(getFahrzeugTyp(vehicle.type)?.organisation);
         return (
           <Fragment key={vehicle.id}>
             {/* Wie beim Navi: kräftige Linie mit hellem Rand – auf heller wie dunkler Karte gut zu sehen.

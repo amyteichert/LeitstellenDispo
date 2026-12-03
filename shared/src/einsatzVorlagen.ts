@@ -4,6 +4,7 @@ import type { EinsatzNachforderung, EinsatzVorlage } from './daten.js';
 import type { WachenArt } from './typen.js';
 import { GROSSLAGEN_ABSCHNITT_VORLAGEN } from './grosslagenVorlagen.js';
 import { WINTER_VORLAGEN_FEUERWEHR, WINTER_VORLAGEN_RETTUNGSDIENST } from './winterVorlagen.js';
+import { POLIZEI_VORLAGEN } from './polizeiVorlagen.js';
 
 const RTW = (amount = 1): FahrzeugBedarf => ({ id: 'req-rtw', category: 'RTW', amount });
 const NEF = (amount = 1): FahrzeugBedarf => ({ id: 'req-nef', category: 'NEF', amount });
@@ -963,9 +964,10 @@ export const EINSATZ_VORLAGEN: Record<WachenArt, EinsatzVorlage[]> = {
     },
     ...WINTER_VORLAGEN_FEUERWEHR,
   ],
+  Polizeiwache: POLIZEI_VORLAGEN,
 };
 
-export const ALLE_EINSATZ_VORLAGEN: EinsatzVorlage[] = [...EINSATZ_VORLAGEN.Rettungswache, ...EINSATZ_VORLAGEN.Feuerwache];
+export const ALLE_EINSATZ_VORLAGEN: EinsatzVorlage[] = [...EINSATZ_VORLAGEN.Rettungswache, ...EINSATZ_VORLAGEN.Feuerwache, ...EINSATZ_VORLAGEN.Polizeiwache];
 
 /** Sucht auch in den Abschnitten der Großschadenslagen (die nie als einzelner Zufallseinsatz entstehen) */
 export function findeEinsatzVorlage(id: string): EinsatzVorlage | undefined {

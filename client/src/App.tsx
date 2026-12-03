@@ -23,6 +23,7 @@ import {
   type Konto,
   SCHICHTZULAGE,
   START_GUTHABEN,
+  type StationKind,
 } from '@leitstellendispo/shared';
 import 'leaflet/dist/leaflet.css';
 import './App.css';
@@ -183,7 +184,7 @@ function App({ konto, onAbmelden, gast = false, setKonto }: {
   // Standorte-Leiste auf dem Handy ein-/ausgeklappt (am PC immer sichtbar)
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // new state: choose station kind when creating a station
-  const [draftStationKind, setDraftStationKind] = useState<'Rettungswache' | 'Feuerwache'>('Rettungswache');
+  const [draftStationKind, setDraftStationKind] = useState<StationKind>('Rettungswache');
   // start vehicle selection (exactly one) and callsign
   const [draftStartVehicleType, setDraftStartVehicleType] = useState<string>('RTW');
   const [draftStartVehicleCallsign, setDraftStartVehicleCallsign] = useState<string>('');
@@ -362,9 +363,10 @@ Dein Guthaben: ${balance.toLocaleString('de-DE')} €`)) return;
 
       <label className="field">
         <span>Wachentyp</span>
-        <select value={draftStationKind} onChange={(event) => setDraftStationKind(event.target.value as any)}>
+        <select value={draftStationKind} onChange={(event) => setDraftStationKind(event.target.value as StationKind)}>
           <option value="Rettungswache">Rettungswache</option>
           <option value="Feuerwache">Feuerwache</option>
+          <option value="Polizeiwache">Polizeiwache</option>
         </select>
       </label>
       </div>
@@ -1092,6 +1094,7 @@ Dein Guthaben: ${balance.toLocaleString('de-DE')} €`)) return;
                   einsaetze: spiel.completedIncidentStats.total,
                   rd: spiel.completedIncidentStats.rettungsdienst,
                   fw: spiel.completedIncidentStats.feuerwehr,
+                  pol: spiel.completedIncidentStats.polizei,
                   guthaben: balance,
                   ruf: spiel.ruf,
                 }}

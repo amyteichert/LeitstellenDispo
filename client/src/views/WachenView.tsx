@@ -254,7 +254,7 @@ function WacheAnpassenFormular({
       </div>
       <div className="field">
         <span>Fahrzeugfarbe (alle Fahrzeuge der Wache)</span>
-        <FahrzeugBild typ={wache.stationKind === 'Feuerwache' ? 'HLF 20' : 'RTW'} farbe={fahrzeugFarbe} hoehe={44} />
+        <FahrzeugBild typ={wache.stationKind === 'Feuerwache' ? 'HLF 20' : wache.stationKind === 'Polizeiwache' ? 'FuStW' : 'RTW'} farbe={fahrzeugFarbe} hoehe={44} />
         <FarbWahl farbe={fahrzeugFarbe} setFarbe={setFahrzeugFarbe} standardText="Standard" />
       </div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

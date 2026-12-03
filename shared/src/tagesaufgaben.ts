@@ -23,6 +23,7 @@ export type AufgabenArt =
   | 'brand'
   | 'technische-hilfe'
   | 'notarzt'
+  | 'polizei'
   | 'winter';
 
 export interface TagesAufgabe {
@@ -150,6 +151,14 @@ const VORLAGEN: AufgabenVorlage[] = [
     // Das NEF gibt es ab Rang 2
     passt: (kontext) => kontext.rangStufe >= 2 && hat('Rettungswache')(kontext),
     zaehlt: (e) => (e.requiredVehicles.some((b) => b.category === 'NEF') ? 1 : 0),
+  },
+  {
+    art: 'polizei',
+    ziele: [3, 5, 7, 9, 12, 16, 20],
+    titel: (n) => `Schließe ${n} Polizeieinsätze ab`,
+    faktor: 1,
+    passt: hat('Polizeiwache'),
+    zaehlt: (e) => (e.organization === 'Polizei' ? 1 : 0),
   },
   {
     art: 'winter',

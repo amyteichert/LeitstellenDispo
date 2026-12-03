@@ -34,7 +34,7 @@ export const KOSTEN_CONFIG = {
     hoehenretter: 23,
   } as Record<Qualifikation, number>,
   /** Unterhalt (Strom, Miete, Reinigung) je Wache und Stunde */
-  wacheJeStunde: { Rettungswache: 120, Feuerwache: 225 } as Record<WachenArt, number>,
+  wacheJeStunde: { Rettungswache: 120, Feuerwache: 225, Polizeiwache: 150 } satisfies Record<WachenArt, number>,
   /** Unterhalt je Ausbaustufe einer Wache (Stellplatz, Aufenthaltsraum, Küche …) */
   ausbaustufeJeStunde: 15,
   /** Unterhalt je Ausbildungsraum */

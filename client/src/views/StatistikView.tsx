@@ -49,7 +49,8 @@ export default function StatistikView({ verlauf, ruf }: { verlauf: Abgeschlossen
   const chronologisch = [...verlauf].sort((a, b) => a.completedAt - b.completedAt);
   const bewertet = chronologisch.filter((e) => e.bewertung);
   const rd = verlauf.filter((e) => e.organization === 'Rettungsdienst').length;
-  const fw = verlauf.length - rd;
+  const fw = verlauf.filter((e) => e.organization === 'Feuerwehr').length;
+  const pol = verlauf.filter((e) => e.organization === 'Polizei').length;
   const einnahmen = verlauf.reduce((s, e) => s + e.reward + (e.bewertung?.bonus ?? 0), 0);
   const punkte = durchschnitt(bewertet.map((e) => e.bewertung!.punkte));
   const anfahrt = durchschnitt(bewertet.map((e) => e.bewertung!.anfahrtSekunden));
@@ -77,7 +78,7 @@ export default function StatistikView({ verlauf, ruf }: { verlauf: Abgeschlossen
       ) : (
         <>
           <div className="finanz-kacheln" style={{ marginTop: 12 }}>
-            <Kachel titel="Einsätze abgeschlossen" wert={String(verlauf.length)} hinweis={`${rd} Rettungsdienst · ${fw} Feuerwehr`} />
+            <Kachel titel="Einsätze abgeschlossen" wert={String(verlauf.length)} hinweis={`${rd} Rettungsdienst · ${fw} Feuerwehr${pol > 0 ? ` · ${pol} Polizei` : ''}`} />
             <Kachel titel="Ruf" wert={String(ruf)} hinweis={getRufLabel(ruf)} />
             <Kachel titel="Ø Bewertung" wert={punkte === null ? '–' : `${Math.round(punkte)} / 100`} />
             <Kachel titel="Ø Anfahrt" wert={anfahrt === null ? '–' : formatDauer(anfahrt)} hinweis="Erstes Fahrzeug vor Ort" />

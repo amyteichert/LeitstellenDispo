@@ -50,6 +50,7 @@ export const START_GUTHABEN = 20000;
 export const WACHEN_PREISE: Record<WachenArt, number> = {
   Rettungswache: 8000,
   Feuerwache: 15000,
+  Polizeiwache: 10000,
 };
 
 /** Die allererste Wache kostet höchstens so viel – damit man mit dem Startguthaben samt Startfahrzeug beginnen kann */

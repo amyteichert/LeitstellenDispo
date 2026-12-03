@@ -10,7 +10,7 @@ import type { MapLocation } from '../types';
 import { AaoHilfe } from './AaoKnoepfe';
 
 /** Reiter, die immer zur Auswahl stehen – weitere kann man frei eintragen */
-const STANDARD_REITER = ['Feuerwehr', 'Rettungsdienst'];
+const STANDARD_REITER = ['Feuerwehr', 'Rettungsdienst', 'Polizei'];
 
 /**
  * Fahrzeuge im Formular, nach Organisation getrennt: erst „(beliebig)“ je Kategorie, dann die Typen.

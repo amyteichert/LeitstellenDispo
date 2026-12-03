@@ -6,6 +6,21 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [Unreleased] – Polizei
+
+### Neu
+- **Polizeiwache** als dritte Wachenart (10.000 €, 3 Stellplätze, bis 8 Beamte). Polizeieinsätze tragen das Stichwort
+  **POL 1–3** und auf der Karte ein eigenes blaues Symbol.
+- **Vier Fahrzeuge**: Funkstreifenwagen (FuStW, Startfahrzeug), Diensthundeführerkraftwagen (ab Rang 2, braucht
+  Erweiterung „Diensthundestaffel“ und Lehrgang Diensthundeführer), Gruppenkraftwagen der Bereitschaftspolizei
+  (ab Rang 3, Erweiterung „Bereitschaftspolizei“) und leichter Befehlskraftwagen (ab Rang 4, Lehrgang Polizeiführung).
+- **28 Polizeieinsätze**, von Ladendiebstahl, Ruhestörung und Verkehrsunfallaufnahme über Einbruch, Schlägerei und
+  vermisste Person bis zu Fußballspiel und Demonstration. Saisonal: Taschendiebe auf dem Weihnachtsmarkt, Glätteunfälle,
+  Böllerwürfe und Randale an Silvester. Einsätze mit Verletzten kommen nur, wenn auch ein RTW verfügbar ist.
+- Einbrüche häufen sich nachts, Verkehrsunfälle im Berufsverkehr und bei Glätte, Partyeinsätze am Wochenende.
+- Neue Tagesaufgabe „Polizeieinsätze“, neuer Erfolg „Dein Freund und Helfer“, Polizei in Statistik, Profil,
+  Fahrzeugfilter und AAO.
+
 ## [Unreleased] – Tagesaufgaben
 
 ### Neu

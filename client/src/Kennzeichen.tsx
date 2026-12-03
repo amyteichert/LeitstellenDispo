@@ -5,7 +5,7 @@
  */
 import { FahrzeugBild, fahrzeugBildHtml, type FahrzeugAussehen } from './fahrzeugGrafik';
 import {
-  getEinsatzSymbol, getSchriftFarbe, istLogoFarbe, istLogoSymbol, type EinsatzSymbol, type SpielEinsatz, type StationKind, type WachenLogoSymbol,
+  getEinsatzSymbol, getSchriftFarbe, istLogoFarbe, istLogoSymbol, type EinsatzOrganisation, type EinsatzSymbol, type SpielEinsatz, type StationKind, type WachenLogoSymbol,
 } from '@leitstellendispo/shared';
 
 const LINIE = 'fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
@@ -30,12 +30,21 @@ export const EINSATZ_GRAFIK: Record<EinsatzSymbol, string> = {
   tier: svg('<circle cx="7.5" cy="10" r="1.6"/><circle cx="16.5" cy="10" r="1.6"/><circle cx="10.2" cy="6.3" r="1.6"/><circle cx="13.8" cy="6.3" r="1.6"/><path d="M8.6 17c0-2.8 1.6-4.6 3.4-4.6s3.4 1.8 3.4 4.6c0 2-1.6 2.6-3.4 2.6S8.6 19 8.6 17z"/>'),
   tuer: svg('<path d="M6.5 21V3.5h11V21M4 21h16"/><circle cx="14.6" cy="12.5" r=".9" fill="#fff"/>'),
   krankentransport: svg('<path d="M3 7.5V19M3 15h18V19M3 12.5h7.5a2.5 2.5 0 0 1 2.5 2.5"/><circle cx="6.5" cy="10.5" r="1.7"/>'),
+  // Polizeistern
+  polizei: svg('<path d="M12 2.8l2.2 4.4 4.8.7-3.5 3.4.8 4.8L12 13.8l-4.3 2.3.8-4.8L5 7.9l4.8-.7z"/><path d="M8.5 20.5h7"/>'),
 };
+
+/** Polizeiwache: Gebäude mit blauem Polizeistern (eigene Zeichnung) */
+const POLIZEIWACHE_GRAFIK = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+  + '<path d="M3 21V9.5L12 4l9 5.5V21z" fill="#e5ebf5" stroke="#1e3a8a" stroke-width="1.5"/>'
+  + '<path d="M12 8.2l1.5 3 3.3.5-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.5z" fill="#1d4ed8" stroke="#1d4ed8" stroke-width=".8"/>'
+  + '<path d="M3 21h18" stroke="#1e3a8a" stroke-width="1.5"/></svg>';
 
 
 const WACHE_GRAFIK: Record<StationKind, string> = {
   Feuerwache: bild('feuerwache'),
   Rettungswache: bild('rettungswache'),
+  Polizeiwache: POLIZEIWACHE_GRAFIK,
 };
 const KRANKENHAUS_GRAFIK = bild('krankenhaus');
 
@@ -63,8 +72,12 @@ const wachenGrafik = (art: StationKind | undefined, logoSymbol: string | undefin
 /** Wachen und Krankenhäuser: bunte Symbole auf hellem Kästchen (Gebäude), Fahrzeuge weiß auf Organisationsfarbe */
 const HELL = '#f4f6f8';
 
-/** Farben der Organisationen: Feuerwehr rot, Rettungsdienst orange */
-export const ORGANISATION_FARBE = { fw: '#c62828', rd: '#d4570f' } as const;
+/** Farben der Organisationen: Feuerwehr rot, Rettungsdienst orange, Polizei blau */
+export const ORGANISATION_FARBE = { fw: '#c62828', rd: '#d4570f', pol: '#1d4ed8' } as const;
+
+/** Kürzel einer Organisation für CSS-Klassen und Farben */
+export const organisationsKuerzel = (organisation: EinsatzOrganisation | undefined): keyof typeof ORGANISATION_FARBE =>
+  organisation === 'Feuerwehr' ? 'fw' : organisation === 'Polizei' ? 'pol' : 'rd';
 
 
 /** Innenabstand zur Grafik: fest in Pixeln (Prozent-Padding würde sich auf das Elternelement beziehen) */
@@ -116,8 +129,9 @@ export function Kennzeichen(props: KennzeichenProps & { groesse?: number }) {
     titel = 'Krankenhaus';
   } else {
     grafik = EINSATZ_GRAFIK[getEinsatzSymbol(props.einsatz)];
-    farbe = props.einsatz.organization === 'Feuerwehr' ? ORGANISATION_FARBE.fw : ORGANISATION_FARBE.rd;
-    rund = props.einsatz.organization !== 'Feuerwehr';
+    farbe = ORGANISATION_FARBE[organisationsKuerzel(props.einsatz.organization)];
+    // Form wie auf der Karte: Feuerwehr eckig, Rettungsdienst rund, Polizei abgerundet
+    rund = props.einsatz.organization === 'Rettungsdienst';
     titel = props.einsatz.meldebild;
   }
   return (

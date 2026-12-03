@@ -93,6 +93,10 @@ const KRANKENTRANSPORT = ['krankentransport', 'liegendtransport', 'verlegung'];
 const GLAETTE = ['glaette-sturz', 'glaette-vu-verletzte', 'pkw-im-graben', 'lkw-quer-glaette'];
 /** Ganzjährig, aber im Winter (Heizsaison, Erkältungszeit) deutlich häufiger */
 const WINTERLASTIG = ['kaminbrand', 'co-vergiftung', 'co-melder', 'heizluefter-brand', 'brand-heizungsraum', 'infekt-hohes-fieber'];
+/** Nachts am Wochenende (Kneipen, Diskotheken) */
+const POLIZEI_PARTY = ['ruhestoerung', 'randalierer', 'schlaegerei', 'koerperverletzung', 'trunkenheitsfahrt'];
+/** Tagsüber, wenn Geschäfte offen sind */
+const POLIZEI_TAG = ['ladendiebstahl', 'taschendiebstahl', 'falschparker', 'bankalarm'];
 /** In der Silvesternacht viel häufiger */
 const SILVESTER = ['brennende-muelltonne', 'containerbrand', 'muelleimerbrand', 'brennender-papierkorb', 'hilflose-person', 'schnittverletzung'];
 
@@ -110,6 +114,10 @@ export function vorlagenGewicht(vorlageId: string, kontext: AufkommenKontext): n
     // Krankentransporte sind meist geplant und laufen tagsüber
     if (KRANKENTRANSPORT.includes(vorlageId)) gewicht *= 0.3;
   }
+  if (istPartynacht(kontext) && POLIZEI_PARTY.includes(vorlageId)) gewicht *= 2.5;
+  if (istNacht(kontext.stunde) && POLIZEI_TAG.includes(vorlageId)) gewicht *= 0.2;
+  if (istNacht(kontext.stunde) && vorlageId === 'einbruch') gewicht *= 2;
+  if (istBerufsverkehr(kontext) && ['vu-aufnahme', 'vu-absicherung', 'unfallflucht'].includes(vorlageId)) gewicht *= 2;
   if (istPartynacht(kontext) && ['verkehrsunfall-rd', 'schnittverletzung', 'bewusstlose-person', 'brennende-muelltonne', 'hilflose-person', 'containerbrand'].includes(vorlageId)) gewicht *= 1.8;
   if (istWochenende(kontext.wochentag) && !istNacht(kontext.stunde) && ['schnittverletzung', 'sturz', 'heckenbrand', 'sturz-aus-hoehe'].includes(vorlageId)) gewicht *= 1.4;
   if (WINTERLASTIG.includes(vorlageId)) gewicht *= istWinterMonat(kontext.monat) ? 2 : 0.4;
@@ -122,6 +130,7 @@ export function vorlagenGewicht(vorlageId: string, kontext: AufkommenKontext): n
       break;
     case 'glaette':
       if (VERKEHR.includes(vorlageId)) gewicht *= 2.2;
+      if (['vu-aufnahme', 'vu-absicherung'].includes(vorlageId)) gewicht *= 2;
       if (STURZ.includes(vorlageId)) gewicht *= 2;
       if (GLAETTE.includes(vorlageId)) gewicht *= 3;
       if (['unterkuehlung', 'eiseinbruch', 'schneebruch', 'dachlawine'].includes(vorlageId)) gewicht *= 1.5;

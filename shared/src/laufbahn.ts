@@ -27,9 +27,9 @@ export interface Rang {
 
 export const RAENGE: Rang[] = [
   { stufe: 1, name: 'Praktikant', abXp: 0, fahrzeuge: [] },
-  { stufe: 2, name: 'Disponent-Anwärter', abXp: 300, fahrzeuge: ['NEF', 'HLF 10', 'TLF 3000', 'GW-Öl'] },
-  { stufe: 3, name: 'Disponent', abXp: 1200, fahrzeuge: ['DLK 23/12', 'RW', 'ELW 1', 'GW-A', 'HLF 20'] },
-  { stufe: 4, name: 'Erfahrener Disponent', abXp: 4000, fahrzeuge: ['ITW', 'GW-San', 'TLF 4000', 'SW 2000', 'GW-L2', 'GW-Wasserrettung'] },
+  { stufe: 2, name: 'Disponent-Anwärter', abXp: 300, fahrzeuge: ['NEF', 'HLF 10', 'TLF 3000', 'GW-Öl', 'DHuFüKw'] },
+  { stufe: 3, name: 'Disponent', abXp: 1200, fahrzeuge: ['DLK 23/12', 'RW', 'ELW 1', 'GW-A', 'HLF 20', 'GruKw'] },
+  { stufe: 4, name: 'Erfahrener Disponent', abXp: 4000, fahrzeuge: ['ITW', 'GW-San', 'TLF 4000', 'SW 2000', 'GW-L2', 'GW-Wasserrettung', 'leBefKw'] },
   { stufe: 5, name: 'Schichtführer', abXp: 10000, fahrzeuge: ['KdoW-LNA', 'KdoW-OrgL', 'ELW 2', 'GW-G', 'GW-Mess', 'CBRN-ErkW', 'GW-Höhenrettung'] },
   { stufe: 6, name: 'Lagedienstführer', abXp: 25000, fahrzeuge: ['FwK', 'RTH'] },
   { stufe: 7, name: 'Leiter der Leitstelle', abXp: 60000, fahrzeuge: [] },
@@ -72,6 +72,8 @@ export interface ErfolgsStand {
   perfekt: number;
   wachen: number;
   feuerwachen: number;
+  /** Fehlt bei älteren Aufrufern = 0 */
+  polizeiwachen?: number;
   fahrzeuge: number;
   fahrzeugTypen: string[];
   ruf: number;
@@ -98,6 +100,7 @@ export const ERFOLGE: Erfolg[] = [
   { id: 'perfekt-1', titel: 'Wie aus dem Lehrbuch', text: 'Schließe einen Einsatz mit voller Punktzahl ab.', xp: 50, erreicht: (s) => s.perfekt >= 1 },
   { id: 'perfekt-100', titel: 'Präzisionsarbeit', text: 'Schließe 100 Einsätze mit voller Punktzahl ab.', xp: 750, erreicht: (s) => s.perfekt >= 100 },
   { id: 'feuerwache', titel: 'Es brennt!', text: 'Baue deine erste Feuerwache.', xp: 100, erreicht: (s) => s.feuerwachen >= 1 },
+  { id: 'polizeiwache', titel: 'Dein Freund und Helfer', text: 'Baue deine erste Polizeiwache.', xp: 100, erreicht: (s) => (s.polizeiwachen ?? 0) >= 1 },
   { id: 'wachen-5', titel: 'Flächendeckend', text: 'Betreibe 5 Wachen.', xp: 250, erreicht: (s) => s.wachen >= 5 },
   { id: 'wachen-15', titel: 'Kreisweit', text: 'Betreibe 15 Wachen.', xp: 1000, erreicht: (s) => s.wachen >= 15 },
   { id: 'fahrzeuge-10', titel: 'Fuhrpark', text: 'Besitze 10 Fahrzeuge.', xp: 150, erreicht: (s) => s.fahrzeuge >= 10 },

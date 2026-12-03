@@ -117,7 +117,7 @@ function baueWache(spielstand: Spielstand, art: StationKind, jetzt: number, zufa
     type: 'station',
     stationKind: art,
     coords,
-    description: art === 'Feuerwache' ? 'Feuerwehr' : 'Rettungsdienst',
+    description: art === 'Feuerwache' ? 'Feuerwehr' : art === 'Polizeiwache' ? 'Polizei' : 'Rettungsdienst',
     details: 'Vom Bot gebaut',
     price: stationPreis,
   };

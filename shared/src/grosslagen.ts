@@ -95,6 +95,7 @@ export const waehleGrosslage = (lagen: GrosslagenVorlage[], zufall: () => number
 const WACHE_FUER: Record<SpielEinsatz['organization'], StationKind> = {
   Rettungsdienst: 'Rettungswache',
   Feuerwehr: 'Feuerwache',
+  Polizei: 'Polizeiwache',
 };
 
 /** Zuständige Wache eines Abschnitts: die nächste Wache der passenden Art (sonst die nächste überhaupt) */

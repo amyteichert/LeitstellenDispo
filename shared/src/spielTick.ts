@@ -88,6 +88,7 @@ interface TickKontext {
 const STANDARD_LAGE: Record<SpielEinsatz['organization'], string> = {
   Rettungsdienst: 'Patient wird gesichtet und versorgt.',
   Feuerwehr: 'Erkundung läuft, Lage wie gemeldet.',
+  Polizei: 'Streife ist vor Ort und verschafft sich einen Überblick.',
 };
 
 const funkname = (ctx: TickKontext, vehicleId: string) => {

@@ -23,7 +23,7 @@ import {
 import type { MapLocation, Vehicle } from '../types';
 import { FahrzeugBild, bereiteFahrzeuggrafikVor, useFahrzeuggrafiken } from '../fahrzeugGrafik';
 
-type Filter = 'Alle' | 'Feuerwehr' | 'Rettungsdienst';
+type Filter = 'Alle' | 'Feuerwehr' | 'Rettungsdienst' | 'Polizei';
 
 /** Einsätze, bei denen dieser Typ einen angeforderten Platz füllen kann */
 const einsaetzeFuer = (typ: string) =>
@@ -93,7 +93,7 @@ export default function FahrzeugeView({
             alarmiert wird und was du zum Kaufen brauchst – und um seine Grafik zu wählen.
           </p>
           <div className="katalog-filter">
-            {(['Alle', 'Feuerwehr', 'Rettungsdienst'] as Filter[]).map((f) => (
+            {(['Alle', 'Feuerwehr', 'Rettungsdienst', 'Polizei'] as Filter[]).map((f) => (
               <button key={f} type="button" className={`btn btn--klein ${filter === f ? 'btn--primary' : ''}`} onClick={() => setFilter(f)}>{f}</button>
             ))}
             <label className="field" style={{ margin: 0, flex: '1 1 160px' }}>
