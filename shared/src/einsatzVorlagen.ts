@@ -3,6 +3,7 @@ import type { FahrzeugBedarf } from './fahrzeuge.js';
 import type { EinsatzNachforderung, EinsatzVorlage } from './daten.js';
 import type { WachenArt } from './typen.js';
 import { GROSSLAGEN_ABSCHNITT_VORLAGEN } from './grosslagenVorlagen.js';
+import { WINTER_VORLAGEN_FEUERWEHR, WINTER_VORLAGEN_RETTUNGSDIENST } from './winterVorlagen.js';
 
 const RTW = (amount = 1): FahrzeugBedarf => ({ id: 'req-rtw', category: 'RTW', amount });
 const NEF = (amount = 1): FahrzeugBedarf => ({ id: 'req-nef', category: 'NEF', amount });
@@ -351,6 +352,7 @@ export const EINSATZ_VORLAGEN: Record<WachenArt, EinsatzVorlage[]> = {
       patienten: { anzahl: 4, zustand: 'schwer', transportWahrscheinlichkeit: 1, fachrichtung: 'unfallchirurgie' },
       lage: 'Reisebus von der Fahrbahn abgekommen, viele Verletzte. LNA sichtet, SEG baut einen Behandlungsplatz auf.',
     },
+    ...WINTER_VORLAGEN_RETTUNGSDIENST,
   ],
   Feuerwache: [
     {
@@ -897,6 +899,7 @@ export const EINSATZ_VORLAGEN: Record<WachenArt, EinsatzVorlage[]> = {
       stichwort: 'W 2',
       meldebild: 'Person im Eis eingebrochen',
       organization: 'Feuerwehr',
+      saison: 'winter',
       requiredVehicles: [GWW(), LF(), RTW(), NEF()],
       reward: 1450,
       durationSeconds: 28,
@@ -958,6 +961,7 @@ export const EINSATZ_VORLAGEN: Record<WachenArt, EinsatzVorlage[]> = {
       durationSeconds: 60,
       lage: 'Produktionshalle in Vollbrand, mehrere Einsatzabschnitte, Ablösung der Trupps nötig.',
     },
+    ...WINTER_VORLAGEN_FEUERWEHR,
   ],
 };
 

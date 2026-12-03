@@ -14,6 +14,7 @@ import { waehleGewichtet, type AufkommenKontext } from './aufkommen.js';
 import { clamp, haversineKm } from './geo.js';
 import { FACHRICHTUNGEN, findeVerlegungen, hatEigenesKrankenhaus, type Krankenhaus } from './krankenhaeuser.js';
 import { erzeugePatienten } from './patienten.js';
+import { istVorlageInSaison } from './saison.js';
 import type { Koordinaten, MapLocation, StationKind, Vehicle } from './typen.js';
 
 /**
@@ -31,6 +32,7 @@ export const getAvailableIncidentTemplates = (
   const fahrzeugTypen = vehicles.filter((vehicle) => vehicle.stationId).map((vehicle) => vehicle.type);
   const templates = EINSATZ_VORLAGEN[stationKind ?? 'Rettungswache'] ?? EINSATZ_VORLAGEN.Rettungswache;
   return templates.filter((template) => istVorlageErfuellbar(template, fahrzeugTypen)
+    && istVorlageInSaison(template, jetzt)
     && (eigenesKrankenhaus || !template.brauchtEigenesKrankenhaus)
     && (verlegungMoeglich || !template.verlegung));
 };
@@ -70,6 +72,7 @@ export const getDruckVorlagen = (
   const eigenesKrankenhaus = hatEigenesKrankenhaus(krankenhaeuser);
   return (EINSATZ_VORLAGEN[stationKind] ?? []).filter((template) => !machbar.has(template.id)
     && !template.verlegung
+    && istVorlageInSaison(template, jetzt)
     && (eigenesKrankenhaus || !template.brauchtEigenesKrankenhaus)
     && istVorlageKaufbar(template, wachenArten, freigeschaltet));
 };

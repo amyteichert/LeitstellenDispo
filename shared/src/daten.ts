@@ -2,6 +2,7 @@ import type { Adresse, OrtsArt } from './adressen.js';
 import type { FahrzeugBedarf } from './fahrzeuge.js';
 import type { Patient, PatientenVorgabe } from './patienten.js';
 import type { Fachrichtung } from './krankenhaeuser.js';
+import type { Saison } from './saison.js';
 import type { EinsatzOrganisation, WachenArt } from './typen.js';
 
 export const APP_NAME = 'LeitstellenDispo';
@@ -234,6 +235,8 @@ export interface EinsatzVorlage {
   durationSeconds: number;
   /** Wie der Einsatzort beschrieben wird (Standard: Gebäude mit Hausnummer) */
   ortsArt?: OrtsArt;
+  /** Nur in dieser Jahreszeit (z. B. Glätte, Weihnachtsbaum, Silvester) – fehlt = ganzjährig */
+  saison?: Saison;
   /** Patienten, die versorgt werden müssen */
   patienten?: PatientenVorgabe;
   /** Erste Lagemeldung beim Eintreffen */

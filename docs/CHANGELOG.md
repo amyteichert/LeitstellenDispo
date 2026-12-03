@@ -6,6 +6,26 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [Unreleased] – Winter-Update: Wintereinsätze
+
+### Neu
+- **23 neue Einsatzarten**, die meisten für die kalte Jahreszeit. Es zählt das echte Datum in Deutschland:
+  - **Winter (November bis März)**: Sturz auf Glätte, Unterkühlte Person, Erfrierungen, Brustschmerzen beim Schneeschippen,
+    Rodelunfall, Glätteunfall mit mehreren Verletzten, Schneebruch, Wasserrohrbruch durch Frost, PKW bei Glätte im Graben,
+    Dachlawine/Eiszapfen, Schneelast auf Hallendach, LKW bei Glätte quergestellt. Auch „Person im Eis eingebrochen“ gibt es
+    jetzt nur noch im Winter.
+  - **Advent (1. Dezember bis 6. Januar)**: Brennender Adventskranz, Brennender Weihnachtsbaum.
+  - **Silvesternacht (31.12. ab 18 Uhr bis 1.1. 6 Uhr)**: Verletzung durch Feuerwerk, Alkoholvergiftung, Balkonbrand durch
+    Silvesterrakete – und viel mehr brennende Mülltonnen und Container.
+  - **Ganzjährig, im Winter aber doppelt so oft**: Kaminbrand, CO-Vergiftung, CO-Melder ausgelöst, Brand durch Heizlüfter,
+    Brand im Heizungsraum, Hohes Fieber/Atemwegsinfekt. Im Sommer sind sie deutlich seltener.
+- Im Hochwinter (Dezember bis Februar) kommen Wintereinsätze häufiger als im November und März. Bei **echter Glätte**
+  kommen Glätteunfälle noch dreimal so oft. Hecken-, Flächen- und Waldbrände gibt es im Winter kaum noch.
+- **Neue Großschadenslage „Wintereinbruch – Schneechaos“** (Stufe 2, ab Rang 3 und 2 Wachen, Bonus 3.000 €): nur bei echter
+  Glätte (Schnee, Eisregen), mit Glätteunfall, umgestürzten Bäumen, einsturzgefährdetem Hallendach und gestürzten Fußgängern.
+- Das Wetter-Fenster zeigt an, welche Jahreszeit gerade läuft und was sie im Spiel bringt.
+- Logik in `shared/src/saison.ts`, Einsätze in `shared/src/winterVorlagen.ts`.
+
 ## [Unreleased] – Großschadenslagen
 
 ### Neu

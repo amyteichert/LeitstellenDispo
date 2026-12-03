@@ -37,3 +37,4 @@ export * from './bestenliste.js';
 export * from './abzeichen.js';
 export * from './kredite.js';
 export * from './grosslagen.js';
+export * from './saison.js';

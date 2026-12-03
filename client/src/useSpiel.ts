@@ -120,6 +120,7 @@ import {
   pruefeKrankenhausBau,
   type Fachrichtung,
   deutscheZeit,
+  deutschesDatum,
   einsatzIntervallMs,
   entstehtEinsatz,
   maxOffeneEinsaetze,
@@ -584,7 +585,8 @@ export function useSpiel(optionen: UseSpielOptionen = {}) {
       if (wachen === 0) return;
       // Pause (Einstellungen/Kopfzeile): keine neuen Einsätze. `zuletzt` läuft weiter, damit danach nichts nachgeholt wird.
       if (getEinstellungen().einsatzPause) return;
-      const kontext: AufkommenKontext = { ...deutscheZeit(jetzt), wachen, wetter };
+      const { monat, tag } = deutschesDatum(jetzt);
+      const kontext: AufkommenKontext = { ...deutscheZeit(jetzt), monat, tag, wachen, wetter };
       // Selten: Großschadenslage mit mehreren Einsatzabschnitten (höchstens eine gleichzeitig)
       if (darfGrosslageEntstehen(xp, wachen, incidentsRef.current)
         && entstehtEinsatz(Math.min(vergangen, 5000), grosslagenIntervallMs(fahrzeuge, { xp, wachen, wetter }) / getEinstellungen().einsatzTempo)) {

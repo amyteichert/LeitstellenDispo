@@ -56,7 +56,7 @@ describe('Großschadenslagen – Vorlagen', () => {
 
   it('nur Lagen, deren Abschnitte alle mit den eigenen Fahrzeugen machbar sind', () => {
     expect(getMachbareGrosslagen([rd('rtw', 'RTW')])).toHaveLength(0);
-    expect(getMachbareGrosslagen(sturmFahrzeuge()).map((lage) => lage.id)).toEqual(['unwetter-starkregen', 'unwetter-sturm']);
+    expect(getMachbareGrosslagen(sturmFahrzeuge()).map((lage) => lage.id)).toEqual(['unwetter-starkregen', 'unwetter-sturm', 'winter-schneechaos']);
     // Fahrzeuge ohne Wache zählen nicht
     expect(getMachbareGrosslagen(sturmFahrzeuge().map((v) => ({ ...v, stationId: undefined })))).toHaveLength(0);
   });
@@ -125,16 +125,17 @@ describe('Großschadenslagen – Wetter', () => {
   const fwWache = [wache('fw-1', 'Feuerwache')];
   const nurLF = [fw('lf', 'LF 20')];
 
-  it('Starkregen nur bei Regen oder Gewitter/Sturm, Orkanböen nur bei Sturm', () => {
+  it('Starkregen nur bei Regen oder Gewitter/Sturm, Orkanböen nur bei Sturm, Schneechaos nur bei Glätte', () => {
     const freigabe = (wetter: 'klar' | 'regen' | 'sturm' | 'hitze' | 'glaette') => ({ xp: xp(7), wachen: 10, wetter });
     const ids = (wetter: Parameters<typeof freigabe>[0]) => getMachbareGrosslagen(sturmFahrzeuge(), freigabe(wetter)).map((l) => l.id);
     expect(ids('klar')).toEqual([]);
     expect(ids('hitze')).toEqual([]);
-    expect(ids('glaette')).toEqual([]);
+    expect(ids('glaette')).toEqual(['winter-schneechaos']);
     expect(ids('regen')).toEqual(['unwetter-starkregen']);
     expect(ids('sturm')).toEqual(['unwetter-starkregen', 'unwetter-sturm']);
     expect(getUnwetterLagen('sturm').map((l) => l.id)).toEqual(['unwetter-starkregen', 'unwetter-sturm']);
     expect(getUnwetterLagen('klar')).toEqual([]);
+    expect(getUnwetterLagen('glaette').map((l) => l.id)).toEqual(['winter-schneechaos']);
   });
 
   it('mit nur einem LF: bei Sonne keine Lage, bei Regen die Starkregen-Lage', () => {
